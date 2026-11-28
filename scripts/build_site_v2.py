@@ -153,8 +153,7 @@ def build_data():
         _parts = []
         if _contents:
             _parts.append(_contents if _contents.endswith(".") else _contents + ".")
-        else:
-            _parts.append(f"{name}.")
+        # (when there is no real description we do NOT repeat the product name — owner rule)
         if _ster:
             _parts.append(f"{_ster}.")
         if made.strip():

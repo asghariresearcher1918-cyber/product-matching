@@ -104,7 +104,7 @@ def pack_phrase(qty, unit=""):
         return ""
     u = (unit or "").lower()
     if u in _CONTAINER_WORDS:
-        return f"{u.title()} of {q}"
+        return f"{u.title()} {q}"           # the shop's own form, e.g. 'Box 10' — no invented 'of' (owner rule)
     if u:
         return f"{q} {u}"
     return "single unit" if q == "1" else q
