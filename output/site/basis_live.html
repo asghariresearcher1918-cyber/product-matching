@@ -833,6 +833,11 @@
           <div class="related-list" id="relatedList"></div>
         </div>
       </div>
+
+      <div id="similarWrap" style="margin-top:36px;">
+        <h3 style="font-size:18px;margin-bottom:14px;">Similar products</h3>
+        <div class="popular-grid" id="similarProducts"></div>
+      </div>
     </div>
   </section>
 
@@ -1471,7 +1476,36 @@
     document.getElementById('productPack').textContent = p.pack;
     document.getElementById('addedStrip').classList.remove('show');
     renderProduct();
+    renderSimilar(key);
     showView('product');
+  }
+
+  function renderSimilar(key){
+    var grid = document.getElementById('similarProducts'); if(!grid) return;
+    var p = PRODUCTS[key];
+    var keys = Object.keys(PRODUCTS).filter(function(k){ return k!==key; });
+    // closest first: same sub-group, then same category
+    var same = keys.filter(function(k){ return PRODUCTS[k].group===p.group && p.group; });
+    var cat  = keys.filter(function(k){ return PRODUCTS[k].category===p.category && same.indexOf(k)<0; });
+    function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+    var picks = shuffle(same).slice(0,6);
+    if(picks.length<6){ picks = picks.concat(shuffle(cat).slice(0, 6-picks.length)); }
+    document.getElementById('similarWrap').style.display = picks.length ? '' : 'none';
+    grid.innerHTML = '';
+    picks.forEach(function(k){
+      var sp = PRODUCTS[k], best = cheapestOffer(k, 1, false), oc = Object.keys(sp.offers).length;
+      var card = document.createElement('button');
+      card.className = 'popular-card';
+      card.innerHTML =
+        '<div style="margin-bottom:10px;">'+thumbHTML(sp,'lg')+'</div>'+
+        '<div class="pc-cat">'+sp.category+'</div>'+
+        '<div class="pc-name">'+sp.name+'</div>'+
+        '<div class="pc-pack">'+sp.pack+'</div>'+
+        '<div class="pc-price"><div><div class="pc-from">from</div><div class="pc-amt">'+priceCell(k,best)+'</div></div>'+
+        '<div class="pc-offers">'+oc+' supplier'+(oc===1?'':'s')+'</div></div>';
+      card.addEventListener('click', function(){ openProduct(k); });
+      grid.appendChild(card);
+    });
   }
 
   function renderProduct(){
