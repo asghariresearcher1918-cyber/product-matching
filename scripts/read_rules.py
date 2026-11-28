@@ -62,7 +62,9 @@ def _pack_from_field(key, val):
 
 
 # the actual selling-unit words a page may use — shown verbatim, never normalised to a generic 'pack' (owner rule).
-_CONTAINERS = ("box", "pack", "case", "carton", "roll", "set", "bag", "pouch", "kit", "tub", "dispenser",
+# 'kit' is deliberately NOT a container here: 'First Aid Kit' is the product, not 'kit of N' (its item count is
+# contents, read into the description, not a pack).
+_CONTAINERS = ("box", "pack", "case", "carton", "roll", "set", "bag", "pouch", "tub", "dispenser",
                "sleeve", "tray", "canister", "bucket", "drum", "reel", "cassette")
 _CONT_RX = "|".join(c + "(?:es|s)?" for c in _CONTAINERS)
 _NOUN_RX = (r"pcs|pieces?|units?|wipes?|swabs?|sheets?|sachets?|tablets?|caps?|capsules?|gloves?|pairs?|strips?|"
@@ -76,17 +78,18 @@ def _sing(w):
 
 
 def _unit_qty(text):
-    """First packaging statement in text -> (qty, unit word as written). Keeps the real word (box/pack/case/roll…)."""
+    """First packaging statement in text -> (qty, unit word as written). Keeps the real word (box/pack/case/roll…).
+    A count never starts with 0 (so a shop code like '0063' is not a pack)."""
     if not text:
         return "", ""
-    m = re.search(r"[\(\[]?\s*(" + _CONT_RX + r")\s*(?:of\s+)?(\d{1,4})\b", text, re.I)          # 'Box of 10' / '( Box 10 )'
-    if m and 1 <= int(m.group(2)) <= 100000:
+    m = re.search(r"[\(\[]?\s*(" + _CONT_RX + r")\s*(?:of\s+)?([1-9]\d{0,3})\b", text, re.I)        # 'Box of 10' / '( Box 10 )'
+    if m:
         return m.group(2), _sing(m.group(1))
-    m = re.search(r"\b(\d{1,4})\s*(?:per|/)\s*(" + _CONT_RX + r")\b", text, re.I)                  # '100 per box'
-    if m and 1 <= int(m.group(1)) <= 100000:
+    m = re.search(r"\b([1-9]\d{0,3})\s*(?:per|/)\s*(" + _CONT_RX + r")\b", text, re.I)              # '100 per box'
+    if m:
         return m.group(1), _sing(m.group(2))
-    m = re.search(r"\b(\d{1,4})\s*(" + _NOUN_RX + r")\b", text, re.I)                              # '100 wipes', '30 tablets'
-    if m and 2 <= int(m.group(1)) <= 100000:
+    m = re.search(r"\b([1-9]\d{0,3})\s*(" + _NOUN_RX + r")\b", text, re.I)                          # '100 wipes', '30 tablets'
+    if m and int(m.group(1)) >= 2:
         return m.group(1), m.group(2).lower()
     return "", ""
 
@@ -103,16 +106,25 @@ def read_packaging(title, pid):
     The unit is the word the shop used (box/pack/case/roll/… or a content noun); '' when only a bare count is given.
     nested_note is set when the page states two levels (e.g. 'box of 20 packs') so it is never flattened silently.
     The number next to 'sold' (units already sold) is ignored everywhere."""
-    # 1. an explicit count in the NAME
-    q, u = _unit_qty(title)
-    if q:
-        return q, u, ""
+    # a KIT (first-aid kit, N-piece/N-person kit) is ONE unit; the 'N piece/person' in its name is its CONTENTS
+    # count (read into the description), never the pack.
+    is_kit = bool(re.search(r"first[\s-]*aid|\bkit\b", title or "", re.I))
+    # 1. an explicit count in the NAME (skipped for a kit, whose name count is contents)
+    if not is_kit:
+        q, u = _unit_qty(title)
+        if q:
+            return q, u, ""
     txt = _clean_src(page_text(pid)) if pid else ""
     nested = ""
     if txt:
         mn = _NESTED_RX.search(txt)
         if mn:
             nested = f"{mn.group(1).lower()} of {mn.group(2)} {mn.group(3).lower()}"
+        # 1b. the shop's own QUANTITY field 'Size: N' (e.g. MedFX shows 'Size: 1' = one unit) — a graded garment size
+        # is written '(UK Size 14)' in brackets, so this colon form is the quantity, not a clothing size.
+        m = re.search(r"\bsize\s*:\s*([1-9]\d{0,2})\b\s*(?=quickfind|sign\s*in|add\s*to|£|\n|$)", txt, re.I)
+        if m:
+            return m.group(1), "", nested
     if txt:
         # 2. the shop's packaging SLOT: '( Box 10 )' / '( Each )' — the actual unit field, high confidence
         m = re.search(r"[\(\[]\s*(each)\s*[\)\]]|[\(\[]\s*(" + _CONT_RX + r")\s*(?:of\s+)?(\d{1,4})\s*[\)\]]", txt, re.I)
@@ -137,6 +149,9 @@ def read_packaging(title, pid):
         if re.search(r"[\(\[]\s*each\s*[\)\]]|\bsold\s+(?:each|singly|individually)\b|\bpriced\s+each\b|"
                      r"£\s*\d[\d.]*\s*each\b|\bsingle[\s-]*use\b", src, re.I):
             return "1", "", ""
+    # 7. a kit with no stated pack is one unit (the single kit itself)
+    if is_kit:
+        return "1", "", ""
     return "", "", ""
 
 
@@ -230,6 +245,22 @@ _DIM = re.compile(r"\b(\d{1,4}(?:\.\d+)?\s*(?:x|×|\*)\s*\d{1,4}(?:\.\d+)?(?:\s*
 def _dim(text):
     m = _DIM.search(text or "")
     return re.sub(r"\s+", "", m.group(1)).replace("*", "x").replace("×", "x") if m else ""
+
+
+def read_description(pid):
+    """A short product description / contents read from the product's own page (owner rule: when a product is a
+    single unit, what it CONTAINS belongs in the description, e.g. a first-aid kit's item list). '' when none."""
+    if not pid:
+        return ""
+    txt = page_text(pid)
+    m = (re.search(r"((?:this\s+(?:package|pack|kit)|the\s+[\w\s/-]{0,24}?kit|box\s+contents?)\s*:?\s*"
+                   r"contains?\b[^.]{3,240})", txt, re.I)
+         or re.search(r"\bcontents?\s*:?\s*(1\s*x\b[^.\n]{3,160})", txt, re.I))
+    if not m:
+        return ""
+    s = re.sub(r"\s+", " ", m.group(1)).strip()
+    s = re.split(r"\s+(?:more product info|read more|sign in for price|quickfind code)\b", s, flags=re.I)[0].strip()
+    return s[:240]
 
 
 def read_size(title, pid):

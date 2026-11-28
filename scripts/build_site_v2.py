@@ -7,7 +7,7 @@ import collections, csv, json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pack_size import size_of, resolve_pack, pack_label, display_name
-from read_rules import read_pack, read_size, read_packaging, sterility
+from read_rules import read_pack, read_size, read_packaging, sterility, read_description
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(sys.argv[1])
@@ -143,7 +143,13 @@ def build_data():
                 _ster = sterility("", _lid)
                 if _ster:
                     break
-        desc = f"{name} — {disp}" + (f" › {sub}" if sub else "") + f".{made}" + (f" {_ster}." if _ster else "") + f" {avail_txt}"
+        _contents = ""
+        for _lid in (_lids or [None]):
+            _contents = read_description(_lid)      # what the product contains, from its own page (owner rule)
+            if _contents:
+                break
+        desc = f"{name} — {disp}" + (f" › {sub}" if sub else "") + f".{made}" + (f" {_ster}." if _ster else "") \
+            + (f" {_contents}" if _contents else "") + f" {avail_txt}"
         # fixed product-page layout (owner spec): these seven rows always shown, in this order; Size left blank when
         # the product has no volume/strength; Official reference appended when a licence/SmPC link exists.
         details = [
