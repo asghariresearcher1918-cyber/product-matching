@@ -148,8 +148,19 @@ def build_data():
             _contents = read_description(_lid)      # what the product contains, from its own page (owner rule)
             if _contents:
                 break
-        desc = f"{name} — {disp}" + (f" › {sub}" if sub else "") + f".{made}" + (f" {_ster}." if _ster else "") \
-            + (f" {_contents}" if _contents else "") + f" {avail_txt}"
+        # clean description: the pharmacy's own text first (when there is any); then sterility, maker, and finally the
+        # catalogue availability note — no repetition of the name/category and no 'available on request' boilerplate.
+        _parts = []
+        if _contents:
+            _parts.append(_contents if _contents.endswith(".") else _contents + ".")
+        else:
+            _parts.append(f"{name}.")
+        if _ster:
+            _parts.append(f"{_ster}.")
+        if made.strip():
+            _parts.append(made.strip())
+        _parts.append(avail_txt)
+        desc = " ".join(p for p in _parts if p).strip()
         # fixed product-page layout (owner spec): these seven rows always shown, in this order; Size left blank when
         # the product has no volume/strength; Official reference appended when a licence/SmPC link exists.
         details = [

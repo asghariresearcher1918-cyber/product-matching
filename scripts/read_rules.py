@@ -265,9 +265,14 @@ def read_description(pid):
                   r"more product info|delivery|returns|reviews?|you may also|form\s*:|fridge-?line|legal category|"
                   r"quickfind code|sign in for price)\b|$)", txt, re.I)
     if m:
-        s = re.sub(r"\s+", " ", m.group(1)).strip().rstrip(" .") + "."
-        if len(s) >= 40:
-            return s[:600]
+        s = re.sub(r"\s+", " ", m.group(1)).strip()
+        # drop empty-field boilerplate: 'Directions: Available on request', 'Ingredients: Available on request', etc.
+        s = re.sub(r"\b(?:directions?|ingredients?|dosage|usage|storage|how to use|warnings?|cautions?)\b\s*:?\s*"
+                   r"(?:available on request|n/?a|-+|see (?:leaflet|packaging))\.?", " ", s, flags=re.I)
+        s = re.sub(r"\bavailable on request\b\.?", " ", s, flags=re.I)
+        s = re.sub(r"\s+", " ", s).strip().rstrip(" .")
+        if len(s) >= 25:                 # keep only if real content remains (not just emptied boilerplate)
+            return (s + ".")[:600]
     # fallback: a contents / capacity statement
     m = (re.search(r"((?:this\s+(?:package|pack|kit)|the\s+[\w\s/-]{0,24}?kit|box\s+contents?)\s*:?\s*"
                    r"contains?\b[^.]{3,240})", txt, re.I)
