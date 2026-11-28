@@ -258,15 +258,26 @@ def read_description(pid):
     if not pid:
         return ""
     txt = page_text(pid)
+    # the pharmacy's own Product Description section (owner rule: for a product only one pharmacy lists, show the
+    # description that pharmacy gave). Stop at the spec table / delivery / reviews that follow it.
+    m = re.search(r"\b(?:product\s+description|product\s+information|about\s+this\s+product|key\s+features|description)\b"
+                  r"[\s:–—-]*([A-Za-z0-9(“\"'].{40,700}?)(?=\b(?:specifications?|additional information|product details|"
+                  r"more product info|delivery|returns|reviews?|you may also|form\s*:|fridge-?line|legal category|"
+                  r"quickfind code|sign in for price)\b|$)", txt, re.I)
+    if m:
+        s = re.sub(r"\s+", " ", m.group(1)).strip().rstrip(" .") + "."
+        if len(s) >= 40:
+            return s[:600]
+    # fallback: a contents / capacity statement
     m = (re.search(r"((?:this\s+(?:package|pack|kit)|the\s+[\w\s/-]{0,24}?kit|box\s+contents?)\s*:?\s*"
                    r"contains?\b[^.]{3,240})", txt, re.I)
          or re.search(r"\bcontents?\s*:?\s*(1\s*x\b[^.\n]{3,160})", txt, re.I)
-         or re.search(r"((?:this\s+)?(?:box|unit|container)\s+(?:will\s+)?holds?\b[^.]{3,120})", txt, re.I))  # capacity
+         or re.search(r"((?:this\s+)?(?:box|unit|container)\s+(?:will\s+)?holds?\b[^.]{3,120})", txt, re.I))
     if not m:
         return ""
-    s = re.sub(r"\s+", " ", m.group(1)).strip()
-    s = re.split(r"\s+(?:more product info|read more|sign in for price|quickfind code)\b", s, flags=re.I)[0].strip()
-    return s[:240]
+    s = re.split(r"\s+(?:more product info|read more|sign in for price|quickfind code)\b",
+                 re.sub(r"\s+", " ", m.group(1)), flags=re.I)[0].strip()
+    return s[:300]
 
 
 def read_size(title, pid):

@@ -16,7 +16,7 @@ except Exception:
     def labelled_fields(_t): return {}
 from build_site_v2 import TOP, POM_TOP, top_of
 from pack_size import display_name, resolve_pack, pack_phrase
-from read_rules import read_pack, read_packaging
+from read_rules import read_pack, read_packaging, read_description
 
 ROOT = Path(__file__).resolve().parent.parent
 FINAL = ROOT / "catalogue/final"
@@ -185,8 +185,9 @@ def main():
     # ---------- Products ----------
     ps = wb.active; ps.title = "Products"
     head(ps, ["Product", "Taxonomy (primary › sub)", "Brand", "Volume", "Qty / pack", "Prescription",
-              "Suppliers", "Listings", "Public price (if shown)", "Name reference (name source)", "Product link (click)"],
-         [38, 34, 18, 12, 10, 12, 10, 9, 16, 40, 40])
+              "Suppliers", "Listings", "Public price (if shown)", "Name reference (name source)", "Product link (click)",
+              "Product description (from pharmacy page)"],
+         [38, 34, 18, 12, 10, 12, 10, 9, 16, 40, 40, 70])
     pom = want in POM_TOP
     rows_out, qty_conflicts = [], []
     for uid, t in sorted(tax.items(), key=lambda kv: (kv[1]["subcategory_id"], kv[1]["product"])):
@@ -224,9 +225,14 @@ def main():
                              f'{p.get("verified","")} {p.get("market","")} {p.get("man","")}', re.I):
             rx = "No — Pharmacy (P) medicine"       # OTC/P item inside a POM category (e.g. Alli 60mg orlistat)
         plink = next((l["url"] for l in idx.get(uid, []) if (l.get("url") or "").startswith("http")), "")
+        pdesc = ""
+        for l in idx.get(uid, [])[:3]:
+            pdesc = read_description(l.get("id", ""))
+            if pdesc:
+                break
         ps.append([display_name(t["product"], qty, unit), crumb, brand, vol_of(p.get("key_spec", ""), t["product"]),
                    pack_phrase(qty, unit) or qty,
-                   rx, p.get("suppliers", ""), p.get("listings", ""), price, nameref, plink])
+                   rx, p.get("suppliers", ""), p.get("listings", ""), price, nameref, plink, pdesc])
         for c in ps[ps.max_row]: c.font, c.alignment = SM, WRAP
         if nameref.startswith("http"):
             c = ps.cell(row=ps.max_row, column=10); c.hyperlink = nameref; c.font = LINK
