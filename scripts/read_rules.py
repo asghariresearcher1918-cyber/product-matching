@@ -131,8 +131,12 @@ def read_packaging(title, pid):
         if m:
             return ("1", "", nested) if m.group(1) else (m.group(3), _sing(m.group(2)), nested)
         # 3. the authoritative 'this pack contains N' / 'box contains N' statement
-        m = re.search(r"\b(?:this\s+|each\s+)?(?:pack|box|case|carton|bag|kit|pouch)\s+contains?\s*:?\s*(\d{1,4})\b", txt, re.I)
-        if m and 1 <= int(m.group(1)) <= 100000:
+        m = re.search(r"\b(?:this\s+|each\s+)?(?:pack|box|case|carton|bag|kit|pouch)\s+contains?\s*:?\s*([1-9]\d{0,3})\b", txt, re.I)
+        if m:
+            return m.group(1), "", nested
+        # 3b. a stated capacity: 'this box will hold approximately 100 used blades' -> 100 (owner rule)
+        m = re.search(r"\b(?:will\s+)?holds?\s+(?:up\s+to\s+|approximately\s+|approx\.?\s*)?([1-9]\d{1,3})\b", txt, re.I)
+        if m:
             return m.group(1), "", nested
         # 4. a loose 'Box of N' / 'N wipes' in the body — but NOT inside an 'available in … or cases of N' options clause
         for mm in re.finditer(r"(.{0,22})((?:" + _CONT_RX + r")\s*(?:of\s+)?\d{1,4}|\d{1,4}\s*(?:" + _NOUN_RX + r"))", txt, re.I):
