@@ -106,14 +106,17 @@ def read_packaging(title, pid):
     The unit is the word the shop used (box/pack/case/roll/… or a content noun); '' when only a bare count is given.
     nested_note is set when the page states two levels (e.g. 'box of 20 packs') so it is never flattened silently.
     The number next to 'sold' (units already sold) is ignored everywhere."""
-    # a KIT (first-aid kit, N-piece/N-person kit) is ONE unit; the 'N piece/person' in its name is its CONTENTS
-    # count (read into the description), never the pack.
-    is_kit = bool(re.search(r"first[\s-]*aid|\bkit\b", title or "", re.I))
+    # a KIT (first-aid kit, N-piece/N-person kit) or a single CONTAINER that merely HOLDS N (a blade remover /
+    # removal / disposal box) is ONE unit; the 'N piece/person' or capacity 'holds 100' is contents/capacity, read
+    # into the description, never the pack.
+    is_kit = bool(re.search(r"first[\s-]*aid|\bkit\b|\bremover\b|\bremoval\b|disposal\s+(?:box|unit|container)", title or "", re.I))
     # 1. an explicit count in the NAME (skipped for a kit, whose name count is contents)
     if not is_kit:
         q, u = _unit_qty(title)
         if q:
             return q, u, ""
+    else:
+        return "1", "", ""        # a kit / single container is one unit; its N (contents or capacity) is not the pack
     txt = _clean_src(page_text(pid)) if pid else ""
     nested = ""
     if txt:
@@ -134,10 +137,8 @@ def read_packaging(title, pid):
         m = re.search(r"\b(?:this\s+|each\s+)?(?:pack|box|case|carton|bag|kit|pouch)\s+contains?\s*:?\s*([1-9]\d{0,3})\b", txt, re.I)
         if m:
             return m.group(1), "", nested
-        # 3b. a stated capacity: 'this box will hold approximately 100 used blades' -> 100 (owner rule)
-        m = re.search(r"\b(?:will\s+)?holds?\s+(?:up\s+to\s+|approximately\s+|approx\.?\s*)?([1-9]\d{1,3})\b", txt, re.I)
-        if m:
-            return m.group(1), "", nested
+        # NOTE: a stated CAPACITY ('box will hold approximately 100 used blades') is NOT the pack — the product is one
+        # box that HOLDS up to N. It is surfaced in the description (read_description), and the quantity stays 1/blank.
         # 4. a loose 'Box of N' / 'N wipes' in the body — but NOT inside an 'available in … or cases of N' options clause
         for mm in re.finditer(r"(.{0,22})((?:" + _CONT_RX + r")\s*(?:of\s+)?\d{1,4}|\d{1,4}\s*(?:" + _NOUN_RX + r"))", txt, re.I):
             if re.search(r"\bavailable\s+in\b|\balso\s+available\b|\bsingles?\s+or\b|\bor\s+(?:a\s+)?(?:box|case|pack|carton)\b", mm.group(1), re.I):
@@ -259,7 +260,8 @@ def read_description(pid):
     txt = page_text(pid)
     m = (re.search(r"((?:this\s+(?:package|pack|kit)|the\s+[\w\s/-]{0,24}?kit|box\s+contents?)\s*:?\s*"
                    r"contains?\b[^.]{3,240})", txt, re.I)
-         or re.search(r"\bcontents?\s*:?\s*(1\s*x\b[^.\n]{3,160})", txt, re.I))
+         or re.search(r"\bcontents?\s*:?\s*(1\s*x\b[^.\n]{3,160})", txt, re.I)
+         or re.search(r"((?:this\s+)?(?:box|unit|container)\s+(?:will\s+)?holds?\b[^.]{3,120})", txt, re.I))  # capacity
     if not m:
         return ""
     s = re.sub(r"\s+", " ", m.group(1)).strip()
