@@ -18,11 +18,9 @@ BOSTON-DERMAL-ROLLER-SR-25MM,Derma roller / stamp,machine / device,boston,dermal
 BOSTON-DERMAL-ROLLER-SR-30MM,Derma roller / stamp,machine / device,boston,dermal roller sr 30mm,1,1
 DERMAROLLER-HA,Derma roller / stamp,machine / device,dermaroller,ha,1,1
 DERMAROLLER-RECOVERY-MASK-SACHETS-10,Derma roller / stamp,machine / device,dermaroller,recovery mask sachets 10,1,1
-ELECTRIC-PUMICE-FOOT-SMOOTHING-ROLLER-IN,Derma roller / stamp,machine / device,electric,pumice foot smoothing roller in,1,1
 HOME-ROLLER-CLEANER,Derma roller / stamp,machine / device,home,roller cleaner,1,1
 MICRO-DERMA-ROLLER-025MM,Derma roller / stamp,machine / device,micro,derma roller 025mm,1,1
 MICRO-DERMA-ROLLER-1MM-PAY,Derma roller / stamp,machine / device,micro,derma roller 1mm pay,1,1
-ROSE-QUARTZ-ROLLER-IN,Derma roller / stamp,machine / device,rose,quartz roller in,1,1
 EXILIS-ELECTRODE-PART,Device accessory / part,accessory / part,EXILIS,Electrode,1,1
 GLITTERBELS-CLEAR-ALMOND-TIPS-TIP,Device accessory / part,consumable (tip/cartridge),Glitterbels,Clear Almond Tips,1,1
 OVEO-FRACTIONAL-TIPS-TIP,Device accessory / part,consumable (tip/cartridge),OVEO,Fractional Tips,1,1
@@ -38,7 +36,6 @@ ULTRALUX-RF-HANDPIECE-TIP,Device accessory / part,consumable (tip/cartridge),Ult
 ULTRALUX-SHR-HANDPIECE-PART,Device accessory / part,accessory / part,UltraLUX,SHR Handpiece,1,1
 ULTRALUX-ULTRASOUND-1MHZ-HANDPIECE-PART,Device accessory / part,accessory / part,UltraLUX,Ultrasound 1Mhz Handpiece,1,2
 ULTRALUX-ULTRASOUND-40KHZ-HANDPIECE-PART,Device accessory / part,accessory / part,UltraLUX,Ultrasound 40Khz Handpiece,1,1
-AQUA-STREAM-SOLUTION-PART,Device accessory / part,accessory / part,aqua,stream solution,1,1
 GENTLO-PLASMA-WHITE-TIPS-TIP-COVERS-TIP,Device accessory / part,consumable (tip/cartridge),gentlo,plasma white tips tip covers,1,1
 IPLLGF-SPECTACLES-SHADE-LIGHT-GREEN-PART,Device accessory / part,accessory / part,ipllgf,spectacles shade light green,1,1
 NSTRIDE-AUTOLOGOUS-PROTEIN-SOLUTION-APS-KI-PART,Device accessory / part,accessory / part,nstride,autologous protein solution aps kit,1,2
@@ -115,35 +112,19 @@ VORTEX,Equipment (other),machine / device,Vortex,,1,1
 WOW-FUSION-NEEDLE-DEVICE-1MM,Equipment (other),machine / device,WOW,Fusion Needle Device 1mm,1,1
 WOW-FUSION-NEEDLE-DEVICE-6MM,Equipment (other),machine / device,WOW,Fusion Needle Device 6mm,1,1
 ZAFFIRO,Equipment (other),machine / device,Zaffiro,,1,1
-ANTI-AGING-SKIN-RENEWER-IN,Equipment (other),machine / device,anti,aging skin renewer in,1,1
-BODY-BRUSH-IN,Equipment (other),machine / device,body,brush in,1,1
 CELLUERASE-BLADES,Equipment (other),machine / device,celluerase,blades,1,1
 CELLUERASE-X4-EXP-30092026,Equipment (other),machine / device,celluerase,x4 exp 30092026,1,2
 CENTRIFUGE,Equipment (other),machine / device,centrifuge,,2,2
 CLEARISTA-REFINING-PEN-TWIST-BOTTOM,Equipment (other),machine / device,clearista,refining pen twist bottom,1,1
-COOL-WARM-DUO-EYE-MASSAGER-IN,Equipment (other),machine / device,cool,warm duo eye massager in,1,1
-COOL-WARM-FACE-BODY-MASSAGER-IN,Equipment (other),machine / device,cool,warm face body massager in,1,1
-DEESSE-DISPLAY-STAND,Equipment (other),machine / device,deesse,display stand,1,1
-DUAL-FOOT-SMOOTHENER-IN,Equipment (other),machine / device,dual,foot smoothener in,1,1
-FACIAL-HYDRATION-REFRESHER-IN,Equipment (other),machine / device,facial,hydration refresher in,1,1
 GENTLO-RF-VAGINAL-MONOPOLAR-CASE,Equipment (other),machine / device,gentlo,rf vaginal monopolar case,1,1
-HYDRATING-MICROCURRENT-GEL,Equipment (other),machine / device,hydrating,microcurrent gel,1,1
 JUVAPEN-DEVICE-REFILL-KIT-ALSO-KNOWN,Equipment (other),machine / device,juvapen,device refill kit also known,1,1
-LIP-VOLUMIZER-BOOSTER-IN,Equipment (other),machine / device,lip,volumizer booster in,1,1
 LOAD-375,Equipment (other),machine / device,load,375,1,1
 MICOOL-TIP,Equipment (other),consumable (tip/cartridge),micool,,1,1
-MICROCURRENT-FACE-LIFT-PEN-IN,Equipment (other),machine / device,microcurrent,face lift pen in,1,1
 NEAUVIA-RADIOFREQUENCY-BODY-GEL,Equipment (other),machine / device,neauvia,radiofrequency body gel,1,1
 NEAUVIA-RADIOFREQUENCY-FACE-GEL,Equipment (other),machine / device,neauvia,radiofrequency face gel,1,1
 PRO-INFUSION-DERM-LUER-LOCK-AQUA,Equipment (other),machine / device,pro,infusion derm luer lock aqua,1,1
 PRO-INFUSION-DERM-LUER-LOCK-BLACK,Equipment (other),machine / device,pro,infusion derm luer lock black,1,1
 PRP-KIT,Equipment (other),machine / device,prp,kit,1,1
-ROSE-QUARTZ-DEPUFFING-SPHERE-IN,Equipment (other),machine / device,rose,quartz depuffing sphere in,1,1
-SCULPTA-BY-DEESSE,Equipment (other),machine / device,sculpta,by deesse,1,1
-SONIC-COOL-WARM-FACE-BODY-MASSAGER,Equipment (other),machine / device,sonic,cool warm face body massager,1,1
-SONIC-FACIAL-BRUSH-IN,Equipment (other),machine / device,sonic,facial brush in,1,1
-SONIC-THERMO-FACIAL-BRUSH-IN,Equipment (other),machine / device,sonic,thermo facial brush in,1,1
-WARM-COOL-EYE-ENERGIZER-IN,Equipment (other),machine / device,warm,cool eye energizer in,1,1
 WOW-FUSION-DEVICE-1MM,Equipment (other),machine / device,wow,fusion device 1mm,1,1
 3-IN-DIAMOND-MICRODERMABRASION-MACHI,Facial machine & accessory,machine / device,3,in Diamond Microdermabrasion Machine,1,1
 CORRECT-GLYCOLIC-MICRODERMABRASION-POLISH,Facial machine & accessory,machine / device,Correct,Glycolic Microdermabrasion Polish,1,1
@@ -181,8 +162,6 @@ DOUBLO-M7-CARTRIDGE-TIP,HIFU / focused ultrasound,consumable (tip/cartridge),dou
 DOUBLO-S7-CARTRIDGE-TIP,HIFU / focused ultrasound,consumable (tip/cartridge),doublo,s7 cartridge,1,1
 BLACK-DIAMOND-LED-LIGHT-THERAPY-FACIAL,LED / light therapy,machine / device,Black,Diamond LED light therapy facial,1,1
 PURE-TONE-BEAUTY-ROCK-INFRARED-LED,LED / light therapy,machine / device,Pure,Tone Beauty Rock Infrared LED,1,1
-DEESSE-LED-MASK,LED / light therapy,machine / device,deesse,led mask,1,1
-SONIC-LED-FULL-BODY-BRUSH-INTENSIVE,LED / light therapy,machine / device,sonic,led full body brush intensive,1,1
 DREAMCURE-LAMP-BY-GLITTERBELS,Lamp / magnifier / loupe,machine / device,DreamCure,Lamp by Glitterbels,1,1
 ALPHA-LASER-SYSTEM,Laser / IPL,machine / device,Alpha,Laser System,1,1
 DERMAZE-LASER-TRIM-COLD-LEVEL-FAT,Laser / IPL,machine / device,Dermaze,Laser Trim Cold Level Fat,1,1
@@ -216,7 +195,6 @@ WOW-FUSION-DEVICE-6MM-MICRONEEDLING,Microneedling pen & cartridge,machine / devi
 COPY-DERMAPEN-CARTRIDGES-10-TIP,Microneedling pen & cartridge,consumable (tip/cartridge),copy,dermapen cartridges 10,1,1
 DR-PEN-A11-ULTIMA-MICRONEEDLING,Microneedling pen & cartridge,machine / device,dr,pen a11 ultima microneedling,1,1
 DR-PEN-M8S-MICRONEEDLING,Microneedling pen & cartridge,machine / device,dr,pen m8s microneedling,1,1
-MICRONEEDLE-FACE-BODY-ROLLER-IN,Microneedling pen & cartridge,machine / device,microneedle,face body roller in,1,1
 MICRONEEDLING-PEN-TIP-TIP,Microneedling pen & cartridge,consumable (tip/cartridge),microneedling,pen tip,1,1
 POTENZA-AC-HAND-PIECE-PART,RF microneedling,accessory / part,Potenza,AC Hand Piece,1,1
 POTENZA-BACK-COVER,RF microneedling,machine / device,Potenza,Back Cover,1,1

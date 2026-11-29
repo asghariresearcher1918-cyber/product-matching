@@ -19,6 +19,8 @@ REMOVED_LABEL = {"Not a product": "Removed - not a product"}
 # Kept in the data but out of phase 1 until we connect to them (their feed, or a login) - decided 2026-11-18.
 ON_HOLD = {"Refine Pharma": "site blocks our server - reconnect later via feed/login",
            "DermaFocus": "site blocks our server - reconnect later via feed/login"}
+# Suppliers the owner has taken out of scope because they are not clinical/aesthetic pharmacies (reversible).
+EXCLUDED = {"Harpar Grace": "skincare / beauty / home-device retailer - no clinical products (owner excluded for now)"}
 
 def main():
     p = ROOT / "output/all_products_categorised.csv"
@@ -39,6 +41,8 @@ def main():
             r["scope"], r["scope_group"] = CATEGORY_SCOPE.get(cat, "Phase 1"), ""
         if r["supplier"] in ON_HOLD and not r["scope"].startswith("Removed"):
             r["scope"], r["scope_group"] = "On hold - supplier not connected", ON_HOLD[r["supplier"]]
+        if r["supplier"] in EXCLUDED:
+            r["scope"], r["scope_group"] = "Removed - out of scope supplier", EXCLUDED[r["supplier"]]
     # per-id scope overrides (category-cleanup pass): highest priority
     sp = ROOT / "data/scope_overrides.csv"
     if sp.exists():
